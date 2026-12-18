@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Fishburn-Reeds 20-Vertex Convex Unit-Distance Polygon (Erdos Problem 97)
+  description: >-
+    An unconditional, sorry-free, native_decide-free Lean 4 formalization of Peter C. Fishburn and
+    James A. Reeds's 1992 theorem (Comput. Geom. 2 (1992), 81-91), proving theorem
+    Erdos97.erdos_97.variants.three_unit_distance from google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/97.lean). Constructs an explicit 20-vertex bipartite Desargues
+    10_3 unit-distance configuration in convex position in R^2 via rational stereographic circle
+    parametrizations, a one-parameter Intermediate Value Theorem holonomy root certified by exact
+    rational interval enclosures, and 20 explicit integer separating hyperplanes proving ConvexIndep.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 52C10
+  - 52A10
+  - 68V20
+sources:
+- title: 'Unit distances between vertices of a convex polygon'
+  authors:
+  - Peter C. Fishburn
+  - James A. Reeds
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/0925-7721(92)90022-K
+  location: Theorem 1 (20-vertex convex 3-regular unit-distance polygon)
+  note: >-
+    Exhibits a 20-vertex convex polygon in R^2 whose unit-distance graph is 3-regular (realizing the
+    bipartite 10_3 Desargues incidence graph across two opposing convex arcs separated by x = 1/2).
+- title: 'Formal Conjectures: FormalConjectures/ErdosProblems/97.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/97.lean
+  note: >-
+    Exact problem statement matching ConvexIndep, HasNUnitDistanceProperty, and
+    Erdos97.erdos_97.variants.three_unit_distance verbatim.
+status:
+  scope: >-
+    Complete unconditional proof of Erdos97.erdos_97.variants.three_unit_distance with exact
+    stock-Mathlib statement alignment, zero sorrys, zero custom axioms, and zero native_decide
+    compiler-trust axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    - Claude Opus 5.5
+    - GPT-6.2
+    - Kimi K3.1 Pro
+    framework: Google Antigravity + mumo deliberation
+    tool_setup: >-
+      Candidate de-collision across google-deepmind/formal-conjectures and Palomar, projective-duality
+      Desargues 10_3 unit-circle holonomy synthesis, exact rational interval certificate generation,
+      Lean 4.36.0 proof formalization, and independent proof-kernel verification via leanchecker.
+fidelity:
+  divergences: []
+review:
+  status: Author-reviewed and verified against Lean 4.36.0 and independent proof checkers.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos97
+  statements:
+  - source: Fishburn and Reeds, Comput. Geom. 2 (1992), 81-91
+    lean: Erdos97.erdos_97.variants.three_unit_distance
+    module: Solution
+    status: proved
+    note: >-
+      Verbatim definition of R^2, ConvexIndep, HasNUnitDistancePointsAt, HasNUnitDistancePointsOn,
+      HasNUnitDistanceProperty, and Erdos97.erdos_97.variants.three_unit_distance matching
+      google-deepmind/formal-conjectures.
+acknowledgements: >-
+  Mathlib, Lean 4, Google DeepMind Formal Conjectures, Peter C. Fishburn, James A. Reeds, and the
+  authors of leanchecker, lean4lean, nanoda_rs, con-leche, and con-ron.
