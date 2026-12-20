@@ -4,16 +4,15 @@ public import Solution
 public meta import Lean.Util.CollectAxioms
 
 /-!
-# Compile-Time Specification, Axiom, and Byte-Prefix Audit (`Audit.lean`)
+# Intra-Repository Compile-Time Axiom and Declaration-Prefix Audit (`Audit.lean`)
 
-Verifies at elaboration time that:
-1. `Erdos97.erdos_97.variants.three_unit_distance` depends solely on standard Lean axioms inside
-   `{propext, Classical.choice, Quot.sound}` (with zero `sorryAx` and zero `Lean.ofReduceBool` /
-   `native_decide` compiler-trust axioms).
-2. `Challenge.lean` and `Solution.lean` share identical declaration signatures for
-   `ℝ²`, `EuclideanGeometry.ConvexIndep`, `Erdos97.HasNUnitDistancePointsAt`,
-   `Erdos97.HasNUnitDistancePointsOn`, `Erdos97.HasNUnitDistanceProperty`, and
-   `Erdos97.erdos_97.variants.three_unit_distance` via a compile-time `startsWith` template prefix check.
+Performs an intra-repository elaboration-time check verifying that:
+1. `Erdos97.erdos_97.variants.three_unit_distance` in `Solution.lean` depends solely on standard
+   Lean axioms inside `{propext, Classical.choice, Quot.sound}` (with zero `sorryAx` and zero
+   `Lean.ofReduceBool` / `native_decide` compiler-trust axioms).
+2. This repository's `Challenge.lean` and `Solution.lean` share the exact same declaration block
+   (from `scoped[EuclideanGeometry] notation "ℝ²"` through the statement header of
+   `Erdos97.erdos_97.variants.three_unit_distance`) via a compile-time `startsWith` prefix check.
 -/
 
 @[expose] public section

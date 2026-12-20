@@ -5,16 +5,15 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Finset.Card
 
 /-!
-# Erdős Problem #97 — Fishburn–Reeds 20-Vertex Convex Unit-Distance Configuration
+# Erdős Problem #97 — Existence of a Convex Planar Point Set with Minimum Unit-Distance Degree at Least Three
 
-Unconditional statement of Fishburn and Reeds's 1992 theorem (*Unit distances between vertices
-of a convex polygon*, *Comput. Geom.* 2 (1992), 81–91), matching
-`Erdos97.erdos_97.variants.three_unit_distance` in `FormalConjectures/ErdosProblems/97.lean`
-(`google-deepmind/formal-conjectures`) verbatim.
-
-This challenge specification imports stock Mathlib exclusively. The scoped notation `ℝ²` and
-definition `EuclideanGeometry.ConvexIndep` are copied verbatim from
-`FormalConjecturesForMathlib/Geometry/2d.lean`.
+Standalone stock-Mathlib challenge specification for `Erdos97.erdos_97.variants.three_unit_distance`,
+reusing the existential theorem statement and unit-distance predicates from
+`FormalConjectures/ErdosProblems/97.lean` together with the scoped notation `ℝ²` and definition
+`EuclideanGeometry.ConvexIndep` from `FormalConjecturesForMathlib/Geometry/2d.lean`
+(`google-deepmind/formal-conjectures` at commit `eba4bb653e77d345ced35adab1a25d20ca460701`,
+without custom `@[category ...]` attributes), motivated by Fishburn and Reeds (*Unit distances
+between vertices of a convex polygon*, *Comput. Geom.* **2** (1992), 81–91).
 -/
 
 @[expose] public section
@@ -60,10 +59,16 @@ def HasNUnitDistanceProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
   HasNUnitDistancePointsOn n A A
 
 /--
-Fishburn and Reeds [FiRe92] have found a convex polygon on 20 points such that
-every vertex has three vertices equidistant from it (and this distance is the same for all vertices).
+There exists a nonempty finite planar point set `A : Finset ℝ²` in convex position
+(`ConvexIndep A`) in which every point has at least three unit-distance neighbors in `A`
+(`HasNUnitDistanceProperty 3 A`).
 
-[FiRe92] Fishburn, P. C. and Reeds, J. A., _Unit distances between vertices of a convex polygon_. Comput. Geom. (1992), 81-91.
+Motivated by Fishburn and Reeds [FiRe92], who exhibited a 20-vertex convex polygon whose
+unit-distance graph is 3-regular; following `FormalConjectures/ErdosProblems/97.lean`, this
+theorem states the existential lower-bound consequence (`≥ 3` unit-distance neighbors per point)
+without specifying vertex count, exact degree `3`, or full unit-distance graph isomorphism.
+
+[FiRe92] Fishburn, P. C. and Reeds, J. A., _Unit distances between vertices of a convex polygon_. Comput. Geom. 2 (1992), 81-91.
 -/
 theorem erdos_97.variants.three_unit_distance :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNUnitDistanceProperty 3 A := by

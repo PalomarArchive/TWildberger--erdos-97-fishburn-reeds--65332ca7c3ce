@@ -1,14 +1,26 @@
 version: v0.4
 project:
-  name: Fishburn-Reeds 20-Vertex Convex Unit-Distance Polygon (Erdos Problem 97)
+  name: 'Erdős Problem 97: Existence of a Convex Planar Point Set with Minimum Unit-Distance Degree at Least Three'
   description: >-
-    An unconditional, sorry-free, native_decide-free Lean 4 formalization of Peter C. Fishburn and
-    James A. Reeds's 1992 theorem (Comput. Geom. 2 (1992), 81-91), proving theorem
-    Erdos97.erdos_97.variants.three_unit_distance from google-deepmind/formal-conjectures
-    (FormalConjectures/ErdosProblems/97.lean). Constructs an explicit 20-vertex bipartite Desargues
-    10_3 unit-distance configuration in convex position in R^2 via rational stereographic circle
-    parametrizations, a one-parameter Intermediate Value Theorem holonomy root certified by exact
-    rational interval enclosures, and 20 explicit integer separating hyperplanes proving ConvexIndep.
+    Unconditional, sorry-free, custom-axiom-free, and native_decide-free Lean 4.36.0 formalization
+    over stock Mathlib proving Erdos97.erdos_97.variants.three_unit_distance (adapted standalone
+    from google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/97.lean at commit
+    eba4bb653e77d345ced35adab1a25d20ca460701), an existence theorem motivated by Peter C. Fishburn
+    and James A. Reeds (Comput. Geom. 2 (1992), 81-91): there exists a nonempty finite planar point
+    set A in R^2 in convex position (ConvexIndep A) in which every point has at least three
+    unit-distance neighbors in A (HasNUnitDistanceProperty 3 A). The selected theorem statement is
+    purely existential and leaves vertex count, exact unit-distance degree 3, and full unit-distance
+    graph isomorphism unspecified. To witness this existential statement, FishburnReeds.lean
+    constructs an explicit 20-vertex Desargues-inspired configuration across two opposing convex
+    arcs via rational stereographic steps and sequential two-circle intersection centers
+    (unitCenter), certifies rational interval bounds 0 < chordSq u v < 4 across a rational parameter
+    bracket [tLo, tHi] (both justifying the 20 two-circle intersection algebraic unit-distance
+    identities so the first 29 edges hold throughout [tLo, tHi], and guaranteeing nonvanishing
+    denominators so the 30th squared-distance holonomy function is continuous on [tLo, tHi] for a
+    1D Intermediate Value Theorem root), certifies 20 integer separating hyperplanes establishing
+    pairwise distinctness and ConvexIndep, and exhibits 30 unit-distance pairs forming a 3-regular
+    spanning subgraph of the witness's unit-distance graph (giving unit-distance degree >= 3 at each
+    of the 20 vertices without proving non-unit distance for unlisted pairs).
   authors:
   - Tyler Wildberger
   license: Apache-2.0
@@ -19,35 +31,56 @@ classification:
   - math.CO
   - math.MG
   msc2020:
-  - 52C10
-  - 52A10
-  - 68V20
+  - '52C10'
+  - '52A10'
+  - '68V20'
 sources:
 - title: 'Unit distances between vertices of a convex polygon'
   authors:
   - Peter C. Fishburn
   - James A. Reeds
   type: paper
-  relationship: formalizes
+  relationship: adapts
   id: https://doi.org/10.1016/0925-7721(92)90022-K
-  location: Theorem 1 (20-vertex convex 3-regular unit-distance polygon)
+  location: 'Computational Geometry: Theory and Applications 2 (1992), 81-91'
   note: >-
-    Exhibits a 20-vertex convex polygon in R^2 whose unit-distance graph is 3-regular (realizing the
-    bipartite 10_3 Desargues incidence graph across two opposing convex arcs separated by x = 1/2).
-- title: 'Formal Conjectures: FormalConjectures/ErdosProblems/97.lean'
+    Fishburn and Reeds exhibit a 20-vertex convex polygon in R^2 whose unit-distance graph is
+    3-regular (realizing the bipartite 10_3 Desargues incidence graph). This formalization adapts a
+    20-vertex Desargues-inspired construction to prove the existential theorem
+    Erdos97.erdos_97.variants.three_unit_distance (existence of a nonempty finite convex-independent
+    planar point set in which every point has at least three unit-distance neighbors) by certifying
+    a 30-edge 3-regular spanning subgraph of unit-distance pairs and 20 strict separating
+    hyperplanes, without asserting |A| = 20, exact unit-distance degree 3, or full graph isomorphism
+    in the exported theorem statement.
+- title: 'Erdős Problem #97'
   authors:
-  - The Formal Conjectures Authors
+  - Thomas F. Bloom
   type: web
-  relationship: formalizes
-  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/97.lean
+  relationship: background
+  id: https://www.erdosproblems.com/97
+  location: https://www.erdosproblems.com/97
   note: >-
-    Exact problem statement matching ConvexIndep, HasNUnitDistanceProperty, and
-    Erdos97.erdos_97.variants.three_unit_distance verbatim.
+    Problem catalogue entry for Erdős Problem 97 on equidistant and unit-distance neighbors among
+    vertices of convex polygons, citing Fishburn and Reeds (1992) for the 20-vertex unit-distance
+    construction with minimum unit-distance degree 3.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/eba4bb653e77d345ced35adab1a25d20ca460701
+  relationship: adapts
+  note: >-
+    Supplies the reused Lean theorem statement Erdos97.erdos_97.variants.three_unit_distance and
+    unit-distance definitions (HasNUnitDistancePointsAt, HasNUnitDistancePointsOn,
+    HasNUnitDistanceProperty) from FormalConjectures/ErdosProblems/97.lean, together with the
+    scoped ℝ² notation and EuclideanGeometry.ConvexIndep definition from
+    FormalConjecturesForMathlib/Geometry/2d.lean (at immutable commit
+    eba4bb653e77d345ced35adab1a25d20ca460701), inlined standalone over stock Mathlib v4.36.0
+    without importing FormalConjecturesUtil or its custom @[category ...] attributes.
 status:
   scope: >-
-    Complete unconditional proof of Erdos97.erdos_97.variants.three_unit_distance with exact
-    stock-Mathlib statement alignment, zero sorrys, zero custom axioms, and zero native_decide
-    compiler-trust axioms.
+    Complete unconditional proof of the existential statement
+    Erdos97.erdos_97.variants.three_unit_distance over stock Mathlib v4.36.0 (0 sorrys, 0 custom
+    axioms, 0 native_decide), witnessed by an explicit 20-vertex convex-independent point set with a
+    certified 30-edge 3-regular spanning subgraph of unit-distance pairs (hence at least 3
+    unit-distance neighbors at every vertex).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -64,26 +97,44 @@ automation:
     - Kimi K3.1 Pro
     framework: Google Antigravity + mumo deliberation
     tool_setup: >-
-      Candidate de-collision across google-deepmind/formal-conjectures and Palomar, projective-duality
-      Desargues 10_3 unit-circle holonomy synthesis, exact rational interval certificate generation,
-      Lean 4.36.0 proof formalization, and independent proof-kernel verification via leanchecker.
+      Projective-duality Desargues 10_3 unit-circle holonomy synthesis, exact rational interval
+      certificate generation, standalone stock-Mathlib Lean 4.36.0 formalization, intra-repository
+      compile-time axiom and Challenge/Solution declaration-prefix audit (Audit.lean), and external
+      replay via leanchecker --fresh Solution and lake comparator.
 fidelity:
-  divergences: []
+  divergences: >-
+    Following FormalConjectures/ErdosProblems/97.lean (commit
+    eba4bb653e77d345ced35adab1a25d20ca460701), Erdos97.erdos_97.variants.three_unit_distance formalizes
+    the existential consequence ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧
+    HasNUnitDistanceProperty 3 A (every point of A has at least 3 unit-distance neighbors in A);
+    the exported theorem statement does not assert |A| = 20, exact unit-distance degree 3 (absence
+    of additional unit distances among unlisted pairs), or isomorphism of the full unit-distance
+    graph with the Desargues graph, although the proof witness is a 20-vertex convex-independent set
+    with 30 certified bipartite unit-distance edges forming a 3-regular spanning subgraph. Definitions
+    from FormalConjectures are inlined standalone over stock Mathlib v4.36.0 without custom
+    @[category ...] attributes.
 review:
-  status: Author-reviewed and verified against Lean 4.36.0 and independent proof checkers.
+  status: >-
+    Author-reviewed for exact alignment of the exported existential statement and docstrings with
+    FormalConjectures/ErdosProblems/97.lean (commit eba4bb653e77d345ced35adab1a25d20ca460701),
+    rational interval chord-length bounds on [tLo, tHi], intra-repository Audit.lean checks, and
+    Lean 4.36.0 kernel verification.
   reviewers:
   - Tyler Wildberger
 alignment:
   namespace: Erdos97
   statements:
-  - source: Fishburn and Reeds, Comput. Geom. 2 (1992), 81-91
+  - source: >-
+      Existential minimum-degree-at-least-3 convex unit-distance consequence of Fishburn and Reeds,
+      Comput. Geom. 2 (1992), 81-91 (reusing the statement from
+      FormalConjectures/ErdosProblems/97.lean @ eba4bb653e77d345ced35adab1a25d20ca460701)
     lean: Erdos97.erdos_97.variants.three_unit_distance
     module: Solution
     status: proved
     note: >-
-      Verbatim definition of R^2, ConvexIndep, HasNUnitDistancePointsAt, HasNUnitDistancePointsOn,
-      HasNUnitDistanceProperty, and Erdos97.erdos_97.variants.three_unit_distance matching
-      google-deepmind/formal-conjectures.
+      Proves existence of a nonempty finite convex-independent subset A of ℝ² in which every point
+      has at least 3 unit-distance neighbors in A, witnessed by a 20-vertex configuration with a
+      certified 30-edge 3-regular spanning subgraph of unit-distance pairs.
 acknowledgements: >-
   Mathlib, Lean 4, Google DeepMind Formal Conjectures, Peter C. Fishburn, James A. Reeds, and the
   authors of leanchecker, lean4lean, nanoda_rs, con-leche, and con-ron.

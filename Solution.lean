@@ -6,10 +6,12 @@ public import Mathlib.Data.Finset.Card
 import FishburnReeds
 
 /-!
-# Proof of the Fishburn–Reeds 20-Gon Theorem (`Erdos97.erdos_97.variants.three_unit_distance`)
+# Proof of `Erdos97.erdos_97.variants.three_unit_distance`
 
-The public definitions and theorem statement below are copied verbatim from
-`Challenge.lean` and discharged by the kernel-verified proof in `FishburnReeds.lean`.
+The public definitions and existential theorem statement below match `Challenge.lean` and are
+discharged by the 20-vertex Desargues-inspired witness construction in `FishburnReeds.lean`
+(which certifies strict convexity via 20 separating hyperplanes and unit-distance degree `≥ 3`
+at every vertex via a 30-edge 3-regular spanning subgraph of unit-distance pairs).
 -/
 
 @[expose] public section
@@ -55,10 +57,16 @@ def HasNUnitDistanceProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
   HasNUnitDistancePointsOn n A A
 
 /--
-Fishburn and Reeds [FiRe92] have found a convex polygon on 20 points such that
-every vertex has three vertices equidistant from it (and this distance is the same for all vertices).
+There exists a nonempty finite planar point set `A : Finset ℝ²` in convex position
+(`ConvexIndep A`) in which every point has at least three unit-distance neighbors in `A`
+(`HasNUnitDistanceProperty 3 A`).
 
-[FiRe92] Fishburn, P. C. and Reeds, J. A., _Unit distances between vertices of a convex polygon_. Comput. Geom. (1992), 81-91.
+Motivated by Fishburn and Reeds [FiRe92], who exhibited a 20-vertex convex polygon whose
+unit-distance graph is 3-regular; following `FormalConjectures/ErdosProblems/97.lean`, this
+theorem states the existential lower-bound consequence (`≥ 3` unit-distance neighbors per point)
+without specifying vertex count, exact degree `3`, or full unit-distance graph isomorphism.
+
+[FiRe92] Fishburn, P. C. and Reeds, J. A., _Unit distances between vertices of a convex polygon_. Comput. Geom. 2 (1992), 81-91.
 -/
 theorem erdos_97.variants.three_unit_distance :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNUnitDistanceProperty 3 A := by

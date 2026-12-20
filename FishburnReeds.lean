@@ -7,10 +7,13 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Topology.Order.IntermediateValue
 
 /-!
-# Kernel-Verified Construction of the Fishburn–Reeds 20-Vertex Convex Unit-Distance Polygon
+# 20-Vertex Desargues-Inspired Convex Unit-Distance Witness (`FishburnReeds.lean`)
 
-Proves `Erdos97.erdos_97.variants.three_unit_distance` (`Fishburn & Reeds, Comput. Geom. 2 (1992), 81–91`)
-with zero `sorry`s and zero `native_decide` calls.
+Constructs an explicit 20-vertex planar point set in convex position with a certified 30-edge
+3-regular spanning subgraph of unit-distance pairs (establishing at least 3 unit-distance neighbors
+at every vertex), proving the existential statement `Erdos97.erdos_97.variants.three_unit_distance`
+(motivated by Fishburn & Reeds, *Comput. Geom.* **2** (1992), 81–91) with zero `sorry`s and zero
+`native_decide` calls.
 -/
 
 @[expose] public section
@@ -1471,7 +1474,10 @@ lemma three_neighbors_card_ge {A : Finset Plane} {p q1 q2 q3 : Plane}
     3 = ({q1, q2, q3} : Finset Plane).card := hcard.symm
     _ ≤ (A.filter (fun q => dist p q = 1)).card := Finset.card_le_card hsub
 
-/-- Main theorem: Fishburn and Reeds's 20-vertex convex 3-regular unit-distance polygon. -/
+/-- Existential theorem (`Erdos97.erdos_97.variants.three_unit_distance`): there exists a nonempty
+finite planar point set in convex position in which every point has at least three unit-distance
+neighbors (witnessed by the 20-vertex Desargues-inspired configuration `A` and its 30-edge
+3-regular spanning subgraph of certified unit-distance pairs). -/
 theorem three_unit_distance :
     ∃ A : Finset Plane, A.Nonempty ∧ ConvexIndep (A : Set Plane) ∧ HasNUnitDistanceProperty 3 A := by
   open Classical in
